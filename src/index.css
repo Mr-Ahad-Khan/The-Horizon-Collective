@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream-50 text-charcoal font-sans antialiased;
+    margin: 0;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-terracotta-500 text-cream-50 font-semibold px-7 py-3.5 rounded-full
+           shadow-lg shadow-terracotta-500/25 hover:bg-terracotta-600 hover:shadow-terracotta-600/30
+           transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-terracotta-200;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 bg-transparent border border-sage-300 text-sage-700 font-semibold px-7 py-3.5 rounded-full
+           hover:bg-sage-50 hover:border-sage-500 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-sage-100;
+  }
+  .tab-pill {
+    @apply px-5 py-3 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer text-left;
+  }
+  .tab-pill-active {
+    @apply bg-sage-500 text-cream-50 shadow-lg shadow-sage-500/25;
+  }
+  .tab-pill-idle {
+    @apply bg-cream-100 text-charcoal hover:bg-cream-200;
+  }
+  .card-organic {
+    @apply bg-cream-100/70 backdrop-blur-sm border border-cream-300 rounded-3xl;
+  }
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-[0.2em] text-terracotta-500;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* High contrast accessibility mode */
+.high-contrast {
+  --hc-bg: #FDFBF7;
+  --hc-text: #1A1D1B;
+  --hc-accent: #A14E2F;
+  --hc-sage: #2B4135;
+}
+.high-contrast body {
+  background: #FFFFFF;
+  color: #000000;
+}
+.high-contrast .btn-primary {
+  background: #8E4830;
+  color: #FFFFFF;
+  border: 2px solid #4D2819;
+}
+.high-contrast .btn-ghost {
+  border: 2px solid #2B4135;
+  color: #2B4135;
+  background: #FFFFFF;
+}
+.high-contrast .card-organic {
+  background: #FFFFFF;
+  border: 2px solid #2B4135;
+}
+.high-contrast h1, .high-contrast h2, .high-contrast h3 {
+  color: #1A1D1B;
+}
